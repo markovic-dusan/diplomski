@@ -49,7 +49,13 @@ void startDaemon(){
 
         //read and process requests from user apps
         char buffer[256];
-        read(client_socket, buffer, sizeof(buffer));
+        ssize_t bytesRead = read(client_socket, buffer, sizeof(buffer) - 1);
+        if(bytesRead <= 0){
+            std::cerr << "Error reading request from client\n";
+            close(client_socket);
+            continue;
+        }
+        buffer[bytesRead] = '\0';
         std::string s1,s2;
         std::cout << buffer << std::endl;
         s1 = "responseeeee";
