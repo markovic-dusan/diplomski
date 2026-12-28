@@ -19,12 +19,12 @@ namespace CanTypes {
 
     using std::chrono::milliseconds;
 
-    class CanConfig;
-    typedef std::shared_ptr<CanConfig> CanConfigPtr;
+    class CanFilterConfig;
+    typedef std::shared_ptr<CanFilterConfig> CanFilterConfigPtr;
 
     //class used for CAN filter configurations
     //contains cycle time, id, mask and enable flag
-    class CanConfig {
+    class CanFilterConfig {
         private:
         //deserialization helper
         //read 4 bytes from the buffer and convert to uint32_t
@@ -49,14 +49,14 @@ namespace CanTypes {
         std::uint32_t mask;
         bool isEnabled;
 
-        CanConfig(){}
+        CanFilterConfig(){}
 
-        CanConfig(milliseconds cycleTime, std::uint32_t id, std::uint32_t mask, bool isEnabled)
+        CanFilterConfig(milliseconds cycleTime, std::uint32_t id, std::uint32_t mask, bool isEnabled)
             : cycleTime(cycleTime), id(id), mask(mask), isEnabled(isEnabled) {}
 
 
         //deserialization constructor
-        CanConfig(std::vector<std::uint8_t>::const_iterator &bufferIt, const std::vector<std::uint8_t>::const_iterator &bufferItEnd){
+        CanFilterConfig(std::vector<std::uint8_t>::const_iterator &bufferIt, const std::vector<std::uint8_t>::const_iterator &bufferItEnd){
             if(std::distance(bufferIt, bufferItEnd) >= MESSAGE_FILTER_CONFIG_SIZE){
                 id = deserializeU32(bufferIt);
                 mask = deserializeU32(bufferIt);
@@ -80,9 +80,25 @@ namespace CanTypes {
         }
 
         //configurations are same if all relevant fields match
-        bool operator==(const CanConfig& otherConfig) const {
+        bool operator==(const CanFilterConfig& otherConfig) const {
             return id == otherConfig.id && mask == otherConfig.mask && cycleTime == otherConfig.cycleTime && isEnabled == otherConfig.isEnabled ;
         }
+    };
+
+    class CanMessage{
+        private:
+        std::uint32_t timestamp = 0xFFFFFFFF;
+        std::uint32_t id;
+        std::vector<std::uint8_t> data;
+
+        public:
+        CanMessage() {};
+        CanMessage(std::uint32_t timestamp, std::uint32_t id, const std::vector<std::uint8_t>& data)
+            : timestamp(timestamp), id(id), data(data) {}
+        
+        std::uint32_t getTimestamp() const {return timestamp;}
+        std::uint32_t getId() const {return id;}
+        const std::vector<std::uint8_t>& getData() const {return data;}
     };
 }
 
