@@ -11,8 +11,8 @@ CAN_DAEMON = canModule/canDaemon
 USER_APP = userApplication/
 
 TARGET = libdispatcher.so
-SOURCES = $(CAN_SOURCE)/Dispatcher.cpp $(CAN_SOURCE)/CanClient.cpp
-HEADERS = $(CAN_INTERFACE)/Dispatcher.hpp $(CAN_INTERFACE)/CanClient.hpp
+SOURCES = $(CAN_SOURCE)/Dispatcher.cpp $(CAN_SOURCE)/CanClient.cpp $(CAN_SOURCE)/AbstractFilteringEngine.cpp
+HEADERS = $(CAN_INTERFACE)/Dispatcher.hpp $(CAN_INTERFACE)/CanClient.hpp $(CAN_INTERFACE)/AbstractFilteringEngine.hpp $(CAN_INTERFACE)/CanTypes.hpp
 
 $(TARGET): $(SOURCES) $(HEADERS)
 	$(CXX) $(CFLAGS) $(LDFLAGS) -o $(TARGET) $(SOURCES)

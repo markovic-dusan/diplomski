@@ -12,6 +12,15 @@
 //constants, types and classes used for CAN filter configurations
 namespace CanTypes {
 
+    //types used for filtering
+    typedef std::uint32_t SocketPort;
+    typedef std::uint32_t CanId;
+    typedef std::uint32_t CanMask;
+    class CanFilterConfig;
+    typedef std::shared_ptr<CanFilterConfig> CanFilterConfigPtr;
+    class CanMessage;
+    typedef std::shared_ptr<CanMessage> CanMessagePtr;
+
     //constants used for filtering
     static const std::uint8_t CAN_DISABLED = 0x00;
     static const std::uint8_t CAN_ENABLED = 0x01;
@@ -19,8 +28,6 @@ namespace CanTypes {
 
     using std::chrono::milliseconds;
 
-    class CanFilterConfig;
-    typedef std::shared_ptr<CanFilterConfig> CanFilterConfigPtr;
 
     //class used for CAN filter configurations
     //contains cycle time, id, mask and enable flag
@@ -45,13 +52,13 @@ namespace CanTypes {
 
         public:
         milliseconds cycleTime;
-        std::uint32_t id;
-        std::uint32_t mask;
+        CanId id;
+        CanMask mask;
         bool isEnabled;
 
         CanFilterConfig(){}
 
-        CanFilterConfig(milliseconds cycleTime, std::uint32_t id, std::uint32_t mask, bool isEnabled)
+        CanFilterConfig(milliseconds cycleTime, CanId id, CanMask mask, bool isEnabled)
             : cycleTime(cycleTime), id(id), mask(mask), isEnabled(isEnabled) {}
 
 
@@ -88,16 +95,16 @@ namespace CanTypes {
     class CanMessage{
         private:
         std::uint32_t timestamp = 0xFFFFFFFF;
-        std::uint32_t id;
+        CanId id;
         std::vector<std::uint8_t> data;
 
         public:
         CanMessage() {};
-        CanMessage(std::uint32_t timestamp, std::uint32_t id, const std::vector<std::uint8_t>& data)
+        CanMessage(std::uint32_t timestamp, CanId id, const std::vector<std::uint8_t>& data)
             : timestamp(timestamp), id(id), data(data) {}
         
         std::uint32_t getTimestamp() const {return timestamp;}
-        std::uint32_t getId() const {return id;}
+        CanId getId() const {return id;}
         const std::vector<std::uint8_t>& getData() const {return data;}
     };
 }
