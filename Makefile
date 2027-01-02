@@ -23,6 +23,7 @@ PROGRAM_SOURCES = $(CAN_DAEMON)/CanDaemon.cpp
 USER_PROGRAM = userApp
 USER_APP_SOURCES = $(USER_APP)/application.cpp
 TEST_PROGRAM = tests/canClientTest
+FILTER_CONFIG_TEST = tests/filterConfigPolymorphismTest
 
 $(USER_PROGRAM): $(USER_APP_SOURCES) $(TARGET)
 	$(CXX) -o $(USER_PROGRAM) $(USER_APP_SOURCES) -L$(dir $(TARGET)) -ldispatcher -Wl,-rpath,'$$ORIGIN'
@@ -33,8 +34,12 @@ $(PROGRAM): $(PROGRAM_SOURCES) $(TARGET)
 $(TEST_PROGRAM): tests/CanClientTest.cpp $(SOURCES) $(HEADERS)
 	$(CXX) -o $(TEST_PROGRAM) tests/CanClientTest.cpp $(CAN_SOURCE)/CanClient.cpp
 
-test: $(TEST_PROGRAM)
+$(FILTER_CONFIG_TEST): tests/FilterConfigPolymorphismTest.cpp $(CAN_INTERFACE)/CanTypes.hpp
+	$(CXX) -o $(FILTER_CONFIG_TEST) tests/FilterConfigPolymorphismTest.cpp
+
+test: $(TEST_PROGRAM) $(FILTER_CONFIG_TEST)
 	$(TEST_PROGRAM)
+	$(FILTER_CONFIG_TEST)
 
 all: $(TARGET) $(PROGRAM) $(USER_PROGRAM)
 target: $(TARGET)
@@ -47,4 +52,4 @@ cleant:
 cleanp:
 	rm -f $(PROGRAM)
 clean:
-	rm -f $(TARGET) $(PROGRAM) $(USER_PROGRAM) $(TEST_PROGRAM)
+	rm -f $(TARGET) $(PROGRAM) $(USER_PROGRAM) $(TEST_PROGRAM) $(FILTER_CONFIG_TEST)

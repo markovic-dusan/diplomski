@@ -1,0 +1,23 @@
+#ifndef ABSTSIGNALRACTFILTERINGENGINE_HPP
+#define ABSTSIGNALRACTFILTERINGENGINE_HPP
+
+#include "AbstractFilteringEngine.hpp"
+
+namespace canModule{
+
+    class SignalFilteringEngine: public AbstractFilteringEngine{
+        public:
+        SignalFilteringEngine();
+        ~SignalFilteringEngine();
+
+        void updateFilters(SocketPort socket, std::vector<CanFilterConfigPtr> filters) override;
+        void clearFilters(SocketPort socket) override;
+
+        private:
+        bool passesFilter(CanId messageId, SocketPort socket) override;
+        void updateExpectedCounter(CanId messageId) override;
+    };
+}
+
+
+#endif
